@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consuelo Zañartu — Content Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0f1923;
+    --ink-mid: #3d4f5c;
+    --ink-low: #7a8f9e;
+    --paper:   #f5f2ed;
+    --paper2:  #edeae3;
+    --blue:    #1a3c5e;
+    --acc:     #2563eb;
+    --acc-l:   #dbeafe;
+    --teal:    #0f766e;
+    --teal-l:  #ccfbf1;
+    --amber:   #b45309;
+    --amber-l: #fef3c7;
+    --white:   #ffffff;
+    --radius:  4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,242,237,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--paper2);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--blue);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--ink-mid); text-decoration: none; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--acc); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+  }
+  .hero-left {
+    background: var(--blue);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(3rem, 6vw, 6rem);
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(37,99,235,.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #93c5fd;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    line-height: 1.08;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em { font-style: italic; color: #93c5fd; }
+  .hero-desc {
+    font-size: 1.05rem; color: #bfdbfe;
+    line-height: 1.7; max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .tag {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: .35rem .9rem; border-radius: 999px;
+    background: rgba(255,255,255,.1); color: #e0f2fe;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+
+  .hero-right {
+    background: var(--paper2);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(3rem, 6vw, 6rem);
+  }
+  .hero-right-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-low);
+    margin-bottom: 2rem;
+  }
+  .stat-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stat-item {
+    display: flex; align-items: baseline; gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,.08);
+  }
+  .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem; color: var(--acc);
+    line-height: 1; flex-shrink: 0; min-width: 80px;
+  }
+  .stat-text { font-size: 0.95rem; color: var(--ink-mid); line-height: 1.5; }
+  .stat-text strong { color: var(--ink); font-weight: 600; display: block; }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-full {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+  }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--acc);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px;
+    height: 2px; background: var(--acc-l);
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15; letter-spacing: -0.02em;
+    color: var(--blue); margin-bottom: 1rem;
+  }
+  .section-intro {
+    font-size: 1.05rem; color: var(--ink-mid);
+    max-width: 600px; line-height: 1.75;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── CASE CARDS ── */
+  .cases { display: flex; flex-direction: column; gap: 5rem; }
+
+  .case-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,.06);
+    opacity: 0; transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .case-card.visible { opacity: 1; transform: translateY(0); }
+
+  .case-header {
+    padding: 2.5rem 3rem;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 2rem; align-items: start;
+  }
+  .case-header.case-1 { background: var(--blue); }
+  .case-header.case-2 { background: #134e4a; }
+
+  .case-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem; line-height: 1;
+    color: rgba(255,255,255,.15);
+    font-style: italic;
+    margin-top: -.3rem;
+  }
+  .case-meta { display: flex; flex-direction: column; }
+  .case-type {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: rgba(255,255,255,.5);
+    margin-bottom: .5rem;
+  }
+  .case-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.2; color: var(--white);
+    letter-spacing: -.01em; margin-bottom: 1rem;
+  }
+  .case-pitch {
+    font-size: 0.95rem; color: rgba(255,255,255,.7);
+    line-height: 1.65; max-width: 600px;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,.08);
+    border-left: 3px solid rgba(255,255,255,.3);
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+  }
+
+  .case-body { padding: 2.5rem 3rem; }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .case-block-title {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--acc);
+    margin-bottom: .75rem;
+  }
+  .case-block-title.teal { color: var(--teal); }
+
+  .case-text {
+    font-size: 0.95rem; color: var(--ink-mid); line-height: 1.75;
+  }
+
+  ul.case-list {
+    list-style: none; display: flex; flex-direction: column; gap: .6rem;
+  }
+  ul.case-list li {
+    font-size: 0.93rem; color: var(--ink-mid); line-height: 1.6;
+    padding-left: 1.1rem; position: relative;
+  }
+  ul.case-list li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--acc); font-size: .8rem; top: .2rem;
+  }
+  ul.case-list li.teal::before { color: var(--teal); }
+
+  .divider {
+    height: 1px; background: var(--paper2);
+    margin: 2rem 0;
+  }
+
+  .metrics-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 2rem;
+  }
+  .metric-pill {
+    background: var(--paper);
+    border-radius: 8px; padding: 1.25rem;
+    text-align: center;
+  }
+  .metric-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--acc);
+    display: block; margin-bottom: .25rem;
+  }
+  .metric-val.teal { color: var(--teal); }
+  .metric-label {
+    font-size: 0.78rem; color: var(--ink-low);
+    font-weight: 500; line-height: 1.4;
+  }
+
+  .principles-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .principle-card {
+    padding: 1.25rem;
+    background: var(--teal-l);
+    border-radius: 8px;
+  }
+  .principle-name {
+    font-size: 0.8rem; font-weight: 700; color: var(--teal);
+    text-transform: uppercase; letter-spacing: .06em;
+    margin-bottom: .4rem;
+  }
+  .principle-text {
+    font-size: 0.85rem; color: #134e4a; line-height: 1.55;
+  }
+
+  .callout {
+    background: var(--acc-l);
+    border-left: 3px solid var(--acc);
+    border-radius: 0 8px 8px 0;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .callout.teal {
+    background: var(--teal-l);
+    border-color: var(--teal);
+  }
+  .callout-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--acc);
+    margin-bottom: .4rem;
+  }
+  .callout.teal .callout-label { color: var(--teal); }
+  .callout-text {
+    font-size: 0.93rem; color: var(--blue);
+    line-height: 1.65; font-style: italic;
+  }
+  .callout.teal .callout-text { color: #134e4a; }
+
+  /* ── ABOUT ── */
+  .about-strip {
+    background: var(--ink);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+  }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.8fr;
+    gap: 4rem; align-items: center;
+  }
+  .about-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    color: var(--white); line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  .about-title em { font-style: italic; color: #93c5fd; }
+  .about-text {
+    font-size: 1rem; color: rgba(255,255,255,.65);
+    line-height: 1.8; margin-bottom: 1.5rem;
+  }
+  .about-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip {
+    font-size: 0.8rem; font-weight: 500;
+    padding: .3rem .85rem; border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.6);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--paper2);
+    padding: 2rem clamp(1.5rem, 5vw, 4rem);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.82rem; color: var(--ink-low);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .hero-left > * {
+    animation: fadeUp .7s ease both;
+  }
+  .hero-eyebrow { animation-delay: .1s; }
+  .hero-name    { animation-delay: .25s; }
+  .hero-desc    { animation-delay: .4s; }
+  .hero-tags    { animation-delay: .55s; }
+  .stat-item:nth-child(1) { animation: fadeUp .6s .4s ease both; }
+  .stat-item:nth-child(2) { animation: fadeUp .6s .55s ease both; }
+  .stat-item:nth-child(3) { animation: fadeUp .6s .7s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { min-height: 70vh; }
+    .hero-right { padding: 2.5rem 1.5rem; }
+    .case-header { grid-template-columns: 1fr; }
+    .case-num { display: none; }
+    .case-grid { grid-template-columns: 1fr; }
+    .case-body { padding: 1.75rem; }
+    .case-header { padding: 1.75rem; }
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+    .principles-row { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Consuelo Zañartu</a>
+  <ul class="nav-links">
+    <li><a href="#casos">Casos</a></li>
+    <li><a href="#sobre">Sobre mí</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Content Design · UX Writing · Service Design</p>
+    <h1 class="hero-name">Consuelo<br>Za<em>ñ</em>artu</h1>
+    <p class="hero-desc">Diseñadora de contenido con foco en arquitectura de información, sistemas de lenguaje y experiencias financieras centradas en el usuario. Actualmente en Kueski, México.</p>
+    <div class="hero-tags">
+      <span class="tag">Arquitectura de contenido</span>
+      <span class="tag">Microcopy</span>
+      <span class="tag">Investigación con usuarios</span>
+      <span class="tag">Fintech</span>
+      <span class="tag">Service design</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <p class="hero-right-label">Proyectos documentados</p>
+    <div class="stat-list">
+      <div class="stat-item">
+        <span class="stat-num">02</span>
+        <div class="stat-text">
+          <strong>Casos de éxito documentados</strong>
+          Rediseño del registro y unificación del ecosistema KCash & KPay
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8</span>
+        <div class="stat-text">
+          <strong>Sesiones de investigación con usuarios</strong>
+          Validación cualitativa del nuevo flujo de registro
+        </div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <div class="stat-text">
+          <strong>Equipos técnicos entrevistados</strong>
+          Compliance, Riesgo, Fraude y Modelo de Oferta
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<div id="casos" class="section-full" style="background: var(--paper2); padding-top: 5rem;">
+  <div class="section" style="padding-top:0; padding-bottom:0;">
+    <p class="section-label">Trabajo</p>
+    <h2 class="section-title">Casos de éxito</h2>
+    <p class="section-intro">Documentación interna de proyectos estratégicos en Kueski — cómo el contenido desbloqueó decisiones de negocio y habilitó experiencias más claras para millones de usuarios.</p>
+  </div>
+
+  <div class="section" style="padding-top:0;">
+    <div class="cases">
+
+      <!-- CASE 1 -->
+      <article class="case-card" data-observe>
+        <div class="case-header case-1">
+          <span class="case-num">01</span>
+          <div class="case-meta">
+            <span class="case-type">Rediseño · Registro · Arquitectura de contenido</span>
+            <h3 class="case-title">Rediseño del Registro: De dos flujos a un ecosistema único</h3>
+            <p class="case-pitch">"Kueski tenía dos flujos de registro que coleccionaban la misma información de formas distintas, en órdenes distintos, con palabras distintas — y me encargué de definir, desde el contenido, cómo un único flujo podía hablarle a cada usuario como si siempre hubiera sido uno solo."</p>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-grid">
+            <div>
+              <p class="case-block-title">El desafío</p>
+              <p class="case-text">KCash y Kueski Pay coexistían con flujos de registro completamente separados. La misma información, recolectada en estructuras distintas, con patrones de UX inconsistentes — generando duplicidad operativa y fricciones documentadas en tres puntos críticos del funnel.</p>
+            </div>
+            <div>
+              <p class="case-block-title">Mi rol</p>
+              <ul class="case-list">
+                <li>Lideré el levantamiento de requisitos con 4 equipos técnicos (Compliance, Riesgo, Fraude, Oferta)</li>
+                <li>Construí el primer mapa de requisitos de contenido por equipo y escenario de usuario</li>
+                <li>Diseñé la arquitectura de contenido modular del flujo v2</li>
+                <li>Escribí el microcopy de cada pantalla del nuevo registro</li>
+                <li>Contribuí a la estrategia de investigación con 8 usuarios reales</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="case-block-title teal">Decisión clave de contenido</p>
+          <div class="callout teal">
+            <p class="callout-label">Hallazgo</p>
+            <p class="callout-text">Las entrevistas con stakeholders revelaron que cada campo del formulario no era una decisión de UX arbitraria: era el reflejo de una variable crítica para los modelos predictivos. El email, por ejemplo, alimenta fuentes que representan el 20–30% de las variables del modelo de riesgo. Si eso no estaba explicado en la pantalla, el usuario lo percibía como una solicitud injustificada — y abandonaba.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="case-block-title teal">Tres principios de diseño que co-definí</p>
+          <div class="principles-row">
+            <div class="principle-card">
+              <p class="principle-name">Personalización</p>
+              <p class="principle-text">Sugerir rutas de producto según intención del usuario. El flujo no puede ser un formulario genérico.</p>
+            </div>
+            <div class="principle-card">
+              <p class="principle-name">Rapidez con confianza</p>
+              <p class="principle-text">Velocidad sin sacrificar claridad. La rapidez se logra eliminando con intención, no ocultando.</p>
+            </div>
+            <div class="principle-card">
+              <p class="principle-name">Progreso financiero</p>
+              <p class="principle-text">Convertir el registro en el primer paso de una relación. Cada pantalla debe comunicar valor.</p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="case-block-title">Impacto</p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <span class="metric-val teal">9–10</span>
+              <span class="metric-label">Calificación del flujo v2<br>sobre 10 en investigación</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-val teal">3 → 0</span>
+              <span class="metric-label">Puntos de abandono activos<br>en pantallas con microcopy justificativo</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-val teal">1°</span>
+              <span class="metric-label">Mapa de requisitos de contenido<br>de la historia de Kueski</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 2 -->
+      <article class="case-card" data-observe>
+        <div class="case-header case-2">
+          <span class="case-num">02</span>
+          <div class="case-meta">
+            <span class="case-type">Unificación · Ecosistema · Arquitectura sistémica</span>
+            <h3 class="case-title">Unificación del Ecosistema de Registro: KCash & Kueski Pay</h3>
+            <p class="case-pitch">"Kueski tenía dos productos financieros con registros, vocabularios y arquitecturas de información incompatibles entre sí — y me pidió resolver, desde el contenido, cómo hacer que el usuario los viviera como uno solo."</p>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div class="case-grid">
+            <div>
+              <p class="case-block-title">El desafío</p>
+              <p class="case-text">Los modelos de evaluación de riesgo y fraude de KCash y KPay tenían lógicas incompatibles: KPay rechaza permanentemente al usuario, KCash rechaza la transacción. Esa asimetría técnica se traducía directamente en problemas de contenido: estados, mensajes y vocabulario que no podían ser los mismos.</p>
+            </div>
+            <div>
+              <p class="case-block-title">Mi rol</p>
+              <ul class="case-list">
+                <li>Participé en mesas técnicas con Riesgo y Fraude para entender los modelos de evaluación</li>
+                <li>Construí el vocabulario canónico del ecosistema: 'oferta', 'préstamo', 'línea de crédito'</li>
+                <li>Diseñé el contenido de transición entre productos</li>
+                <li>Escribí el microcopy justificativo de cada dato sensible del flujo</li>
+                <li>Contribuí a la estrategia de investigación con usuarios</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="case-block-title">Decisión clave de contenido</p>
+          <div class="callout">
+            <p class="callout-label">Principio de intervención</p>
+            <p class="callout-text">La brecha de paridad entre los modelos de evaluación de KCash y KPay no era solo un problema de infraestructura de datos: era un problema de contenido. Mientras los sistemas no alcanzaran paridad total, el contenido debía gestionar la asimetría informacional entre lo que el sistema sabía del usuario y lo que el usuario entendía del sistema.</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="case-block-title">Tres capas de la arquitectura de contenido</p>
+          <div class="case-grid" style="margin-top:.75rem;">
+            <div>
+              <ul class="case-list">
+                <li><strong style="color:var(--ink)">Terminología:</strong> Unificar los términos del ecosistema con significados precisos y distintos</li>
+                <li><strong style="color:var(--ink)">Flujo:</strong> Diseñar contenido de transición para usuarios que navegan entre productos</li>
+              </ul>
+            </div>
+            <div>
+              <ul class="case-list">
+                <li><strong style="color:var(--ink)">Datos:</strong> Microcopy justificativo para cada campo sensible — convirtiendo la solicitud de datos en transparencia</li>
+                <li><strong style="color:var(--ink)">Estados:</strong> Mensajes de rechazo/aprobación diferenciados según la lógica de cada producto</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <p class="case-block-title">Impacto</p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <span class="metric-val">9–10</span>
+              <span class="metric-label">Usuarios con contenido<br>justificativo de datos</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-val">63→68%</span>
+              <span class="metric-label">Objetivo de filling KCash<br>asociado al flujo</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-val">+3.5k</span>
+              <span class="metric-label">Nuevos usuarios proyectados<br>solo por mejora en filling</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="sobre" class="about-strip">
+  <div class="about-inner">
+    <div>
+      <h2 class="about-title">Diseño el lenguaje<br>que hace que<br>los productos<br><em>funcionen</em></h2>
+    </div>
+    <div>
+      <p class="about-text">Soy Content Designer en Kueski, la principal plataforma de financiamiento en México. Mi trabajo vive en la intersección del lenguaje, los sistemas y la experiencia de usuario — traduciendo lógica de negocio compleja en flujos claros, confiables y centrados en las personas.</p>
+      <p class="about-text">Vengo de la investigación cualitativa, lo que significa que no escribo copy en el vacío: entiendo los modelos de datos, los requisitos de compliance y los modelos mentales de los usuarios antes de escribir una sola palabra.</p>
+      <div class="about-chips">
+        <span class="chip">Arquitectura de contenido</span>
+        <span class="chip">Microcopy</span>
+        <span class="chip">UX Writing</span>
+        <span class="chip">Investigación cualitativa</span>
+        <span class="chip">Service design</span>
+        <span class="chip">Fintech / BNPL</span>
+        <span class="chip">Español · Inglés</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Consuelo Zañartu — Content Design · Kueski</span>
+  <span>2026</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('[data-observe]').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
